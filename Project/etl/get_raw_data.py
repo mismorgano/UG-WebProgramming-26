@@ -26,7 +26,7 @@ def download_save_zip(url: str, file_path: Path):
     filename, _ = urllib.request.urlretrieve(url=url, filename=file_path)
 
     logger.info(f"Download completed saved to {filename}")
-    logger.info(f"Total {os.path.getsize(filename=filename)} bytes")
+    logger.info(f"Total {os.path.getsize(filename)} bytes")
 
 
 def main():
