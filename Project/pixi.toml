@@ -8,4 +8,4 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
-duckdb = ">=2.0.0,<3"
+duckdb = ">=2.0.1,<3"
