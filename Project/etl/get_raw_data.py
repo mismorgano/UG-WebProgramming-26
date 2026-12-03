@@ -66,8 +66,10 @@ def main(args):
 
             download_save(data_url, Path(file_path))
 
-        logger.info("=== Dataset preparation finished successfully ===")
-        logger.info(f"Data available at: {raw_dir}")
+            logger.info("=== Dataset preparation finished successfully ===")
+            logger.info(f"Data available at: {file_path}")
+        else:
+            logger.error("=== An error occurred.")
 
     except Exception:
         logger.exception("An error occurred: ")

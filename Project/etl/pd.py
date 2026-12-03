@@ -133,10 +133,4 @@ if __name__ == "__main__":
     #
     #     print(rel)
 
-    description()
-#     response = requests.request("GET", url, headers = {
-#       "User-Agent": ""
-#     })
-#
-#     print(response.text)
-#
+    simple_http_request()
