@@ -3,27 +3,14 @@ import logging
 import os
 import urllib.request
 from pathlib import Path
-from urllib.parse import urlparse
 
 from data import data_dir, data_urls
+
+from .utils import create_file_path, select_correct_url
 
 # configure logging
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
-
-
-def select_correct_url(data_urls: list[str], format: str):
-    """
-    Select the correct url given the format required-
-
-    Args:
-        data_urls (list[str]): The list of urls which contain the static file.
-        format (str): The data format we want to download and save.
-    """
-    extension_format = f".{format}"
-    for url in data_urls:
-        if extension_format in url or format in url:
-            return url
 
 
 def download_save(url: str, file_path: Path):
@@ -55,16 +42,11 @@ def main(args):
     try:
         logger.info("=== Dataset preparation started ===")
 
-        raw_dir = data_dir / "raw"
-        raw_dir.mkdir(parents=True, exist_ok=True)  # Ensure directory exists
+        if (data_url := select_correct_url(data_urls, args.format)) is not None:
+            file_path = create_file_path(data_dir, data_url)
 
-        if (res := select_correct_url(data_urls, args.format)) is not None:
-            data_url = res
-
-            filename = os.path.basename(urlparse(data_url).path)
-            file_path = os.path.join(raw_dir, filename)
-
-            download_save(data_url, Path(file_path))
+            # download_save(data_url, Path(file_path))
+            print(file_path)
 
             logger.info("=== Dataset preparation finished successfully ===")
             logger.info(f"Data available at: {file_path}")
@@ -88,5 +70,4 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
 
-    # print(select_correct_url(data_urls, args.format))
     main(args)
