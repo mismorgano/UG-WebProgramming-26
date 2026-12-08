@@ -5,6 +5,12 @@ The aim of this project is to make a webapp for university students that helps t
 I found out about the [Open Food facts](https://world.openfoodfacts.org/) organization and then see that their [data](https://world.openfoodfacts.org/data?utm_source=off&utm_medium=web&utm_campaign=discover_buttons_en) is available
 and thought about doing an app using this data.
 
+## Problem
+
+Many university students 
+
+## Requirements
+
 So basically is a recommendation webapp.
 The idea is to help student made better choices or even give them a full grocery list of food products for their week.
 
