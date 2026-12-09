@@ -228,3 +228,6 @@ __marimo__/
 
 # data files
 data/raw
+
+# PDFs
+*.pdf
