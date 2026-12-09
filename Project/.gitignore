@@ -228,9 +228,6 @@ __marimo__/
 
 # data files
 data/raw
-<<<<<<< HEAD
-=======
 
 # PDFs
 *.pdf
->>>>>>> dev-project
