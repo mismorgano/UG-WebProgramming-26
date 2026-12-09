@@ -45,8 +45,7 @@ def main(args):
         if (data_url := select_correct_url(data_urls, args.format)) is not None:
             file_path = create_file_path(data_dir, data_url)
 
-            # download_save(data_url, Path(file_path))
-            print(file_path)
+            download_save(data_url, Path(file_path))
 
             logger.info("=== Dataset preparation finished successfully ===")
             logger.info(f"Data available at: {file_path}")
